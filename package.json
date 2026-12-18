@@ -1,9 +1,11 @@
 {
   "name": "the-final-semicolon-server",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/server.js",
     "vendor": "node scripts/vendor.mjs",
@@ -11,5 +13,8 @@
     "check": "node --check server/server.js && node --check public/app.js",
     "verify:questions": "node test/verify-questions.mjs",
     "test": "node test/integration.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1"
   }
 }

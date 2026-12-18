@@ -1069,14 +1069,19 @@ const server = http.createServer(async (req, res) => {
           }
         }
 
-        else if (a === 'reopen' && g.status === 'closed') {
-          g.status = 'lobby';
-          g.light = 'green';
-          g.pausedTotal = 0;
-          g.pausedAt = 0;
-          g.lightEndsAt = 0;
-          g.lightSince = 0;
-        }
+        else if (
+  (a === 'open' || a === 'reopen') &&
+  g.status === 'closed'
+) {
+  g.status = 'lobby';
+  g.light = 'green';
+  g.pausedTotal = 0;
+  g.pausedAt = 0;
+  g.lightEndsAt = 0;
+  g.lightSince = 0;
+
+  console.log('Event reopened. Registration is enabled.');
+}
 
         else if (a === 'close' && g.status !== 'closed') {
           if (g.status === 'paused') {
@@ -1117,8 +1122,13 @@ const server = http.createServer(async (req, res) => {
     // ---------- participant routes
 
     if (p === '/api/register' && m === 'POST') {
-      const b = await body(req);
+  if (G().status === 'closed') {
+    return send(res, 423, {
+      error: 'EVENT_CLOSED'
+    });
+  }
 
+  const b = await body(req);
       const name = clean(b.name).slice(0, 60);
 
       const reg = clean(b.reg)

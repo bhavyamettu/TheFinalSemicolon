@@ -273,7 +273,8 @@ function Game(){
       apply(r.j.me);
       return '';
     }
-
+    if(r.j&&r.j.error==='EVENT_CLOSED')
+      return 'The event is currently closed. Please wait for the organisers to reopen it.';
     if(r.j&&r.j.error==='ALREADY_PLAYED')
       return 'This registration number has already played. Each participant can play only once.';
 
@@ -366,7 +367,13 @@ function Admin(){
         <button disabled=${st!=='paused'} onClick=${()=>act('resume')}>Resume</button>
         <button disabled=${st!=='running'} onClick=${()=>act('light',{light:'green'})} style=${{borderColor:'var(--ok)',color:'var(--ok)'}}>Green light</button>
         <button disabled=${st!=='running'} onClick=${()=>act('light',{light:'red'})} class="danger">Red light</button>
-        <button disabled=${st!=='closed'} onClick=${()=>act('reopen')}>Reopen lobby</button>
+        <button
+  class="primary"
+  disabled=${st!=='closed'}
+  onClick=${()=>confirm('Open the event again? Participants will be able to register and play.')&&act('open')}
+>
+  Open Event
+</button>
         <button class="danger" disabled=${st==='closed'} onClick=${()=>confirm('Close the event? Active players are finished with their current answer.')&&act('close')}>Close event</button>
       </div>
       ${cfg&&html`<div class="row" style=${{marginTop:12}}>
